@@ -13,6 +13,49 @@ These instructions assume usage of Visual Studio 2022.
 3. In your solution's Project Dependencies page (right-click on your solution in the Solution Explorer and click Properties, then click Project Dependencies), set FabKit as a dependency for your existing project.
 
 
+# Basic Startup
 
-# Basic Usage
+Below is an example of how FabKit can be started up in your main.cpp file.
 
+```
+import fab.BasicWindowProps;
+import fab.FFont;
+import fab.FUtil;
+import fab.FWindow;
+import sdl.SDLBase; 
+import sdl.SDLBatchRenderPass;
+import sdl.SDLRunner;
+import std;
+
+using namespace fab;
+
+int main()
+{
+	// Set up SDL and its graphics pipeline
+	if (!sdl::runner::init()) {
+		return -1;
+	}
+
+	// Load a default font to use for text
+	FFont myFont = FFont("pathToMyFont", 1, 48, 0, 4);
+
+	// Set up a basic window of size 1024 x 768. You can replace BasicWindowProps with any class that extends FWindow::IProps
+	BasicWindowProps props = BasicWindowProps("My Program", myFont, 1024, 768);
+	FWindow window = FWindow(props);
+
+	// Set a starting screen. Replace TitleScreen with your own custom class that extends UIScreen
+	window.openScreen(std::make_unique<TitleScreen>(window));
+
+	// Continually run the window for the duration of the program
+	while(sdl::runner::poll())
+	{
+		window.update();
+		window.render();
+	}
+
+	// Shut down window and SDL when the program ends
+	window.dispose();
+	sdl::runner::quit();
+	return 0;
+}
+```
