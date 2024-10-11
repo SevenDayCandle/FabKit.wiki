@@ -3,6 +3,7 @@
 ## As the base for your project
 
 Clone this repo and open the vcxproj file with Visual Studio and you should be good to go!
+The vcxproj comes with a custom Post-Build step that automatically places its shader and DLL files in the Build output directory. If you remove this step, you will need to ensure that these shader and DLL files are always in the same directory as your built executable.
 
 ## As a dependent project in an existing Visual Studio solution
 
