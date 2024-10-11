@@ -2,7 +2,7 @@
 
 ## As the base for your project
 
-Simply clone this repo and open the vcxproj file with Visual Studio and you should be good to go!
+Clone this repo and open the vcxproj file with Visual Studio and you should be good to go!
 
 ## As a dependent project in an existing Visual Studio solution
 
