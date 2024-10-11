@@ -1,11 +1,12 @@
 # Installation
 
-## As the base for your project
+## Project
+
+### As the base for your project
 
 Clone this repo and open the vcxproj file with Visual Studio and you should be good to go!
-The vcxproj comes with a custom Post-Build step that automatically places its shader and DLL files in the Build output directory. If you remove this step, you will need to ensure that these shader and DLL files are always in the same directory as your built executable.
 
-## As a dependent project in an existing Visual Studio solution
+### As a dependent project in an existing Visual Studio solution
 
 These instructions assume usage of Visual Studio 2022.
 
@@ -13,6 +14,9 @@ These instructions assume usage of Visual Studio 2022.
 2. In your Visual Studio solution, right-click your solution in the Solution Explorer and go to Add > Existing Project. Select the FabKit project in the prompt that pops up
 3. In your solution's Project Dependencies page (right-click on your solution in the Solution Explorer and click Properties, then click Project Dependencies), set FabKit as a dependency for your existing project.
 
+## Shaders and DLLs
+
+The vcxproj comes with a custom Post-Build step that automatically places its shader and DLL files in the Build output directory of your Visual Studio solution. If you remove this step, you will need to ensure that these shader and DLL files are always in the same directory as your built executable.
 
 # Basic Startup
 
